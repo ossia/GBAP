@@ -59,4 +59,13 @@ if(SCORE_TESTING AND COMMAND score_add_test)
   target_include_directories(score_addon_gbap_nodes_voronoi_test PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
     "${SCORE_ROOT_SOURCE_DIR}/3rdparty/avendish/include")
+
+  # What the Output port of the path generator carries in each of its modes,
+  # and that the tick never reallocates once the sources are known.
+  score_add_test(score_addon_gbap_path_generator_output_test
+    SOURCES tests/PathGeneratorOutputTest.cpp
+      PathGenerator/PathGeneratorModel.cpp
+    PLUGINS score_addon_gbap)
+  target_include_directories(score_addon_gbap_path_generator_output_test PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
